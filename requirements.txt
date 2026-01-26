@@ -1,0 +1,24 @@
+# RUMI AI Backend Requirements
+# Core Framework
+fastapi==0.68.0
+uvicorn[standard]==0.15.0
+pydantic==1.8.2
+python-multipart==0.0.5
+
+# Database
+sqlalchemy==1.4.22
+psycopg2-binary==2.9.1
+alembic==1.7.1
+
+# Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Utilities
+python-dotenv==0.18.0
+requests==2.26.0
+httpx==0.24.1
+Pillow==8.3.1
+
+# Optional: Task Queue (for async processing)
+celery[redis]==5.1.2
