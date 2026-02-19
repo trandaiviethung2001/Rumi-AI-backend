@@ -3,15 +3,18 @@ Configuration management for RUMI AI backend.
 """
 import os
 from typing import List
-try:
-    from pydantic_settings import BaseSettings
-except ImportError:
-    # Fallback for older pydantic versions
-    from pydantic import BaseSettings
+from pydantic_settings import BaseSettings
+from pydantic import ConfigDict
 
 
 class Settings(BaseSettings):
     """Application settings."""
+    
+    model_config = ConfigDict(
+        env_file=".env",
+        case_sensitive=True,
+        extra='ignore'  # Ignore extra fields from .env file
+    )
     
     # Application
     APP_NAME: str = "RUMI AI Backend"
@@ -26,11 +29,17 @@ class Settings(BaseSettings):
     
     # Security
     SECRET_KEY: str = os.getenv("SECRET_KEY", "your-secret-key-change-in-production")
-    ALLOWED_HOSTS: List[str] = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    _allowed_hosts: str = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1")
     
     # File Storage
     MEDIA_DIR: str = os.getenv("MEDIA_DIR", "/app/media")
     MAX_FILE_SIZE: int = int(os.getenv("MAX_FILE_SIZE", "104857600"))  # 100MB default
+    
+    @property
+    def ALLOWED_HOSTS(self) -> List[str]:
+        """Get ALLOWED_HOSTS as a list."""
+        hosts = self._allowed_hosts
+        return [h.strip() for h in hosts.split(",")]
     
     # API
     API_V1_PREFIX: str = "/api/v1"
@@ -56,10 +65,6 @@ class Settings(BaseSettings):
     
     # ElasticSearch (for full-text search)
     ELASTICSEARCH_URL: str = os.getenv("ELASTICSEARCH_URL", "http://localhost:9200")
-    
-    class Config:
-        env_file = ".env"
-        case_sensitive = True
 
 
 settings = Settings()

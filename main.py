@@ -17,8 +17,8 @@ from app.routers import auth, chat, search, books, feedback, citation, user
 from app.middleware.rate_limit import rate_limit_middleware
 from app.middleware.request_validator import request_validator_middleware
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
+# Note: Database tables are managed by Alembic migrations, not here
+# Alembic will create/update tables based on migration files
 
 # Create FastAPI app
 app = FastAPI(
