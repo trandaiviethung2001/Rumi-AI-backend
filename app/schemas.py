@@ -2,7 +2,7 @@
 Pydantic schemas for request/response validation in RUMI AI Agent Backend API.
 Based on ERD: Users, Chat_Sessions, Messages, Feedback_Reports, Verses, Books, Citations
 """
-from pydantic import BaseModel, Field, EmailStr, validator
+from pydantic import BaseModel, Field, EmailStr, validator, ConfigDict
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 from uuid import UUID
@@ -28,8 +28,7 @@ class UserResponse(UserBase):
     last_login: Optional[datetime] = None
     is_deleted: bool = False
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class UserLogin(BaseModel):
@@ -55,8 +54,7 @@ class ChatSessionResponse(ChatSessionBase):
     user_id: UUID
     created_at: datetime
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ChatSessionListResponse(BaseModel):
@@ -93,8 +91,7 @@ class MessageResponse(MessageBase):
     id: UUID
     session_id: UUID
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class MessageListResponse(BaseModel):
@@ -123,8 +120,7 @@ class FeedbackReportResponse(FeedbackReportBase):
     user_id: UUID
     created_at: datetime
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class FeedbackReportListResponse(BaseModel):
@@ -151,8 +147,7 @@ class BookResponse(BookBase):
     """Schema for book response."""
     id: UUID
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class BookListResponse(BaseModel):
@@ -180,8 +175,7 @@ class VerseResponse(VerseBase):
     id: UUID
     book_id: UUID
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class VerseListResponse(BaseModel):
@@ -210,8 +204,7 @@ class CitationResponse(CitationBase):
     verse_id: UUID
     book_id: UUID
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class CitationListResponse(BaseModel):
